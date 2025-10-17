@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tender & Fierce - Movement Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #5EEAD4;
+            --deep-teal: #14B8A6;
+            --soft-purple: #C084FC;
+            --warm-rose: #FDA4AF;
+            --calm-blue: #93C5FD;
+            --earth-green: #87A878;
+            --terracotta: #D2691E;
+            --midnight: #1E293B;
+            --slate: #475569;
+            --pearl: #F8FAFC;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #4c1d95 50%, #0f172a 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient background orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary-teal);
+            top: -100px;
+            left: -100px;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        .orb2 {
+            width: 500px;
+            height: 500px;
+            background: var(--warm-rose);
+            bottom: -150px;
+            right: -150px;
+            animation: float 30s infinite ease-in-out reverse;
+        }
+
+        .orb3 {
+            width: 350px;
+            height: 350px;
+            background: var(--soft-purple);
+            top: 40%;
+            right: 20%;
+            animation: float 20s infinite ease-in-out;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 30px) scale(0.9); }
+            75% { transform: translate(40px, 20px) scale(1.05); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--warm-rose) 0%, var(--soft-purple) 50%, var(--primary-teal) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-progress {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-step {
+            padding: 0.5rem 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .nav-step.active {
+            opacity: 1;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--soft-purple) 100%);
+        }
+
+        .nav-step.completed {
+            opacity: 0.8;
+            background: rgba(94, 234, 212, 0.2);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Welcome Hero */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .icon-pulse {
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #FDA4AF 0%, #C084FC 50%, #5EEAD4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 3rem;
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .content-card h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-teal);
+        }
+
+        .content-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+            color: var(--soft-purple);
+        }
+
+        .content-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 1rem;
+        }
+
+        .content-card ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.5rem 0;
+        }
+
+        .content-card li {
+            padding: 1rem 0;
+            padding-left: 2.5rem;
+            position: relative;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.8);
+            font-size: 1.05rem;
+        }
+
+        .content-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-teal);
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        /* Duality Grid */
+        .duality-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .duality-card {
+            background: rgba(255,255,255,0.03);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .duality-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .duality-card.fierce {
+            border-color: rgba(210, 105, 30, 0.3);
+        }
+
+        .duality-card.tender {
+            border-color: rgba(253, 164, 175, 0.3);
+        }
+
+        .duality-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #5EEAD4 0%, #C084FC 100%);
+            color: white;
+            box-shadow: 0 10px 40px rgba(94, 234, 212, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(94, 234, 212, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(-3px);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        /* Check-in Section */
+        .checkin-section {
+            max-width: 700px;
+            margin: 2rem auto;
+        }
+
+        .checkin-input {
+            width: 100%;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(94, 234, 212, 0.3);
+            border-radius: 20px;
+            color: white;
+            font-size: 1.1rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 120px;
+            transition: all 0.3s ease;
+        }
+
+        .checkin-input:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.1);
+        }
+
+        .checkin-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* Station Selection Grid */
+        .stations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .station-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .station-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .station-card:hover::before {
+            opacity: 1;
+        }
+
+        .station-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .station-header {
+            display: flex;
+            align-items: start;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .station-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .station-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .station-info p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.95rem;
+        }
+
+        .station-meta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .meta-badge {
+            padding: 0.4rem 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Experience Flow */
+        .experience-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .experience-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .experience-header h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        /* Activity Cards */
+        .activity-flow {
+            margin: 3rem 0;
+        }
+
+        .activity-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            transition: all 0.4s ease;
+            opacity: 0.3;
+            transform: scale(0.95);
+        }
+
+        .activity-card.active {
+            opacity: 1;
+            transform: scale(1);
+            border-color: var(--primary-teal);
+            box-shadow: 0 20px 60px rgba(94, 234, 212, 0.2);
+        }
+
+        .activity-card.completed {
+            opacity: 0.5;
+            border-color: rgba(94, 234, 212, 0.3);
+        }
+
+        .activity-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--soft-purple) 100%);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .activity-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .activity-time {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(94, 234, 212, 0.2);
+            color: var(--primary-teal);
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .activity-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 2rem;
+        }
+
+        /* Timer Display */
+        .timer-section {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            margin: 1rem 0;
+            color: var(--primary-teal);
+        }
+
+        .timer-label {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .breathing-circle {
+            width: 150px;
+            height: 150px;
+            margin: 2rem auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--soft-purple) 100%);
+            opacity: 0.3;
+        }
+
+        .breathing-circle.active {
+            animation: breathe 8s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(0.8); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+        }
+
+        /* Progress */
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.completed {
+            background: var(--primary-teal);
+            transform: scale(1.2);
+        }
+
+        .progress-dot.active {
+            background: var(--soft-purple);
+            transform: scale(1.5);
+        }
+
+        /* Prompts Section */
+        .prompts-section {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.1) 0%, rgba(192, 132, 252, 0.1) 100%);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .prompts-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-teal);
+        }
+
+        .prompt-item {
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border-left: 4px solid var(--warm-rose);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Closing Section */
+        .closing-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .closing-reflection {
+            margin-bottom: 2rem;
+        }
+
+        .closing-reflection label {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-teal);
+        }
+
+        /* Completion View */
+        .completion-view {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .completion-icon {
+            font-size: 6rem;
+            margin-bottom: 2rem;
+            animation: scaleIn 0.6s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .completion-view h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #FDA4AF 0%, #C084FC 50%, #5EEAD4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .completion-view p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .stations-grid { grid-template-columns: 1fr; }
+            .duality-grid { grid-template-columns: 1fr; }
+            .container { padding: 1rem; }
+            .content-card { padding: 2rem; }
+            .timer-display { font-size: 3rem; }
+            .activity-card { padding: 2rem; }
+            .activity-card h3 { font-size: 1.5rem; }
+            .nav-progress { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient Orbs -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="logo" onclick="returnToWelcome()">Tender & Fierce</div>
+            <div class="nav-progress">
+                <div class="nav-step" id="nav-welcome">Welcome</div>
+                <div class="nav-step" id="nav-checkin">Check-In</div>
+                <div class="nav-step" id="nav-station">Movement</div>
+                <div class="nav-step" id="nav-closing">Closing</div>
+            </div>
+        </nav>
+
+        <!-- Welcome / Psychoeducation Page -->
+        <div id="welcome" class="page active">
+            <div class="hero">
+                <div class="hero-icons">
+                    <div style="font-size: 4rem;" class="icon-pulse">🔥</div>
+                    <div style="font-size: 4rem;">❤️</div>
+                </div>
+                <h1>Tender & Fierce</h1>
+                <p>A somatic group experience exploring the duality of strength—where softness and power meet to create wholeness</p>
+            </div>
+
+            <div class="content-card">
+                <h2>Welcome to This Journey</h2>
+                <p>
+                    In a world that often demands we choose between strength and softness, between protection and vulnerability, 
+                    this practice invites something different: wholeness. Today we explore what it means to be both fierce and 
+                    tender—to honor the full spectrum of who we are.
+                </p>
+                <p>
+                    This is not about becoming more of one or less of another. It's about integration. It's about discovering 
+                    that the protector and the nurturer, the warrior and the healer, can coexist within the same body, the same 
+                    moment, the same breath.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h2>Understanding the Duality</h2>
+                
+                <div class="duality-grid">
+                    <div class="duality-card fierce">
+                        <h4>🔥 Fierce Qualities</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.5rem 0;">Boundary-setting</li>
+                            <li style="padding: 0.5rem 0;">Protective</li>
+                            <li style="padding: 0.5rem 0;">Powerful</li>
+                            <li style="padding: 0.5rem 0;">Assertive</li>
+                            <li style="padding: 0.5rem 0;">Grounded</li>
+                            <li style="padding: 0.5rem 0;">Decisive</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="duality-card tender">
+                        <h4>❤️ Tender Qualities</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.5rem 0;">Compassionate</li>
+                            <li style="padding: 0.5rem 0;">Open</li>
+                            <li style="padding: 0.5rem 0;">Receptive</li>
+                            <li style="padding: 0.5rem 0;">Gentle</li>
+                            <li style="padding: 0.5rem 0;">Vulnerable</li>
+                            <li style="padding: 0.5rem 0;">Nurturing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p style="margin-top: 2rem;">
+                    Both are forms of strength. Both are necessary. The fierce protects what the tender cares for. 
+                    The tender softens what the fierce might make rigid. Together, they create resilience, authenticity, and wholeness.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h2>Why Somatic Practice?</h2>
+                <p>
+                    Our bodies hold truths our minds are still learning. When we move, we access wisdom that lives beneath language—
+                    patterns of protection, memories of safety, the felt sense of what it means to be both strong and soft.
+                </p>
+                <p>
+                    Through intentional movement, we don't just think about integration—we embody it. We practice what it feels like 
+                    to transition from fierce to tender, to hold both qualities simultaneously, to let our bodies teach us about balance.
+                </p>
+
+                <h3>What This Practice Offers</h3>
+                <ul>
+                    <li>Embodied exploration of different aspects of self</li>
+                    <li>Nervous system regulation through movement</li>
+                    <li>Integration of seemingly opposite qualities</li>
+                    <li>Safe space to practice vulnerability and strength</li>
+                    <li>Connection with your authentic, whole self</li>
+                    <li>Tools for navigating life's demands with more flexibility</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h2>Group Guidelines</h2>
+                <ul>
+                    <li><strong>Move at your own pace.</strong> There is no "right" way to do this. Your experience is valid exactly as it is.</li>
+                    <li><strong>Honor your body's wisdom.</strong> If something doesn't feel right, modify or rest. Your body knows.</li>
+                    <li><strong>Stay present with yourself.</strong> This is an internal journey. Notice what arises without judgment.</li>
+                    <li><strong>Confidentiality.</strong> What's shared here stays here. We create safety together.</li>
+                    <li><strong>Participation is always optional.</strong> You can observe, rest, or engage differently at any time.</li>
+                    <li><strong>Be curious, not critical.</strong> Approach yourself and this practice with gentle curiosity.</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h2>What to Expect Today</h2>
+                <p>Our session will flow through several phases:</p>
+                <ul>
+                    <li><strong>Grounding & Check-In:</strong> Arrive in your body and set an intention</li>
+                    <li><strong>Station Selection:</strong> Choose the movement experience that calls to you</li>
+                    <li><strong>Guided Movement:</strong> 10-12 minutes of somatic exploration</li>
+                    <li><strong>Integration & Reflection:</strong> Process what emerged and close with intention</li>
+                </ul>
+                <p style="margin-top: 1.5rem;">
+                    Remember: This is a practice, not a performance. You're not here to do it perfectly—you're here to discover, 
+                    to explore, to embody. Let's begin.
+                </p>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="goToCheckIn()">Begin Check-In →</button>
+            </div>
+        </div>
+
+        <!-- Check-In Page -->
+        <div id="checkin" class="page">
+            <div class="hero" style="padding: 2rem 0 3rem 0;">
+                <h1 style="font-size: 3rem;">Grounding & Check-In</h1>
+                <p style="font-size: 1.1rem;">Take a moment to arrive in your body and set an intention for this practice</p>
+            </div>
+
+            <div class="content-card">
+                <h2>Arriving in Your Body</h2>
+                <p>Before we begin moving, let's take a moment to notice where you are right now.</p>
+                
+                <div style="background: rgba(94, 234, 212, 0.05); padding: 2rem; border-radius: 20px; margin: 2rem 0; border-left: 4px solid var(--primary-teal);">
+                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                        <strong>Take three deep breaths.</strong> Notice the sensation of air entering and leaving your body.
+                    </p>
+                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                        <strong>Scan your body.</strong> Where do you feel tension? Where do you feel ease? No need to change anything—just notice.
+                    </p>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        <strong>Check in with your energy.</strong> Are you feeling more fierce or tender today? Or somewhere in between?
+                    </p>
+                </div>
+
+                <div class="checkin-section">
+                    <h3 style="margin-bottom: 1rem; color: var(--soft-purple);">Where are you feeling tender today?</h3>
+                    <textarea 
+                        class="checkin-input" 
+                        id="tenderCheckin"
+                        placeholder="Perhaps in your heart, your shoulders, your boundaries... Where is softness calling to you?">
+                    </textarea>
+                </div>
+
+                <div class="checkin-section">
+                    <h3 style="margin-bottom: 1rem; color: var(--terracotta);">Where are you feeling fierce today?</h3>
+                    <textarea 
+                        class="checkin-input" 
+                        id="fierceCheckin"
+                        placeholder="Perhaps in your stance, your voice, your convictions... Where is your strength showing up?">
+                    </textarea>
+                </div>
+
+                <div class="checkin-section">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary-teal);">What intention do you want to set for today's practice?</h3>
+                    <textarea 
+                        class="checkin-input" 
+                        id="intentionCheckin"
+                        placeholder="To explore... To discover... To honor... To integrate... To simply be present with...">
+                    </textarea>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showPage('welcome')">← Back</button>
+                <button class="btn btn-primary" onclick="goToStationSelection()">Choose Your Station →</button>
+            </div>
+        </div>
+
+        <!-- Station Selection Page -->
+        <div id="stationSelection" class="page">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 1rem;">Select Your Movement Station</h2>
+                <p style="color: rgba(255,255,255,0.7); font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+                    Each station is a complete 10-12 minute somatic journey. Choose what calls to you today—trust your instinct.
+                </p>
+            </div>
+
+            <div class="stations-grid" id="stationsGrid">
+                <!-- Stations will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- Experience Page - Full Activity Flow -->
+        <div id="experience" class="page">
+            <div class="experience-container">
+                <button class="btn btn-secondary" onclick="showPage('stationSelection')" style="margin-bottom: 2rem;">
+                    ← Choose Different Station
+                </button>
+
+                <div class="experience-header" id="experienceHeader">
+                    <!-- Station info will be inserted here -->
+                </div>
+
+                <!-- Timer and Progress -->
+                <div class="timer-section">
+                    <div class="timer-label">Activity Timer</div>
+                    <div class="timer-display" id="activityTimer">0:00</div>
+                    <div class="breathing-circle" id="breathingCircle"></div>
+                </div>
+
+                <div class="progress-indicator" id="progressDots">
+                    <!-- Progress dots will be inserted here -->
+                </div>
+
+                <!-- Activities Flow -->
+                <div class="activity-flow" id="activityFlow">
+                    <!-- Activities will be dynamically inserted here -->
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div style="text-align: center; margin: 3rem 0;">
+                    <button class="btn btn-secondary" onclick="previousActivity()" id="prevBtn" style="display: none;">
+                        ← Previous
+                    </button>
+                    <button class="btn btn-primary" onclick="nextActivity()" id="nextBtn">
+                        Begin First Activity →
+                    </button>
+                </div>
+
+                <!-- Prompts -->
+                <div class="prompts-section" id="promptsSection">
+                    <!-- Prompts will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Closing / Integration Page -->
+        <div id="closing" class="page">
+            <div class="closing-section">
+                <div class="hero" style="padding: 2rem 0;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">✨</div>
+                    <h1 style="font-size: 3rem;">Integration & Closing</h1>
+                    <p>Take time to notice what emerged and honor what you've experienced</p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Reflective Integration</h2>
+                    <p>
+                        You've just completed a somatic journey exploring both fierce and tender aspects of yourself. 
+                        The practice doesn't end with the movement—integration is where the real transformation happens.
+                    </p>
+
+                    <div class="closing-reflection">
+                        <label>Where did you feel fierce in your body today?</label>
+                        <textarea class="checkin-input" id="fierceReflection" 
+                            placeholder="Did you notice power in your legs? Strength in your voice? A fierce protector emerging?">
+                        </textarea>
+                    </div>
+
+                    <div class="closing-reflection">
+                        <label>Where did tenderness arise?</label>
+                        <textarea class="checkin-input" id="tenderReflection" 
+                            placeholder="Perhaps softness in your breath? Gentleness in your movements? A tender opening in your heart?">
+                        </textarea>
+                    </div>
+
+                    <div class="closing-reflection">
+                        <label>What surprised you about this experience?</label>
+                        <textarea class="checkin-input" id="surpriseReflection" 
+                            placeholder="What unexpected sensations, emotions, or insights emerged?">
+                        </textarea>
+                    </div>
+
+                    <div class="closing-reflection">
+                        <label>What are you taking with you from today?</label>
+                        <textarea class="checkin-input" id="takingReflection" 
+                            placeholder="A sensation, a realization, a permission, a practice... What stays with you?">
+                        </textarea>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>Closing Wisdom</h2>
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                        Remember: You don't have to choose between fierce and tender. You can be the protector and the protected. 
+                        You can set boundaries and stay open. You can be powerful and vulnerable. You already are all of these things.
+                    </p>
+                    <p style="font-size: 1.2rem; line-height: 1.8;">
+                        This practice is always here for you. Whenever you need to reconnect with your fierce protector or your 
+                        tender nurturer—or the wholeness that holds both—you can return to this somatic exploration.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Continuing the Practice</h2>
+                    <ul>
+                        <li>Notice throughout your week when you access fierce energy and when you access tender energy</li>
+                        <li>Practice the breathing technique: fierce exhale, tender inhale</li>
+                        <li>Place one hand on your heart when you need tenderness, press your feet into the ground when you need fierceness</li>
+                        <li>Return to the station that resonated most, or explore a different one next time</li>
+                        <li>Share what you're comfortable sharing with trusted people in your life</li>
+                    </ul>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="completeSession()">Complete Session ✨</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Completion Page -->
+        <div id="completion" class="page">
+            <div class="completion-view">
+                <div class="completion-icon">🙏</div>
+                <h2>Thank You for Showing Up</h2>
+                <p>You've honored both the fierce and tender parts of yourself today. That takes courage. That takes presence. That is wholeness.</p>
+                
+                <div style="margin: 3rem auto; max-width: 600px; text-align: left;">
+                    <div style="background: rgba(94, 234, 212, 0.1); padding: 2rem; border-radius: 20px; border-left: 4px solid var(--primary-teal);">
+                        <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem; color: rgba(255,255,255,0.9);">
+                            <strong>Closing Affirmation:</strong>
+                        </p>
+                        <p style="font-size: 1.2rem; line-height: 1.8; color: rgba(255,255,255,0.9); font-style: italic;">
+                            "I am both tender and fierce, and both make me whole. I can protect and nurture. I can be powerful and vulnerable. 
+                            I contain multitudes, and I am enough, exactly as I am."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="startNewSession()">Start New Session</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Station data
+        const stations = [
+            {
+                id: 1,
+                title: "Fierce Foundation",
+                subtitle: "Building power from the ground",
+                icon: "🔥",
+                gradient: "linear-gradient(135deg, #D2691E 0%, #FDA4AF 100%)",
+                duration: "10 min",
+                intensity: "High",
+                activities: [
+                    { name: "Warrior Flow", time: 180, description: "Transition through warrior poses with intention and strength. Feel your legs root into the earth, your arms reach with purpose. This is your foundation." },
+                    { name: "Stomping Ritual", time: 120, description: "Claim your space with rhythmic, grounded footwork. Let the sound of your feet declare: I am here. I take up space. This ground is mine." },
+                    { name: "Power Stances", time: 180, description: "Hold positions of strength—mountain, warrior, whatever feels powerful. Stay present with the shake, the effort, the fierce alive feeling in your muscles." },
+                    { name: "Voice Work", time: 120, description: "Sound your power with fierce vocalizations. HA! HEY! Let it come from your belly. This is the sound of your strength." }
+                ],
+                prompts: [
+                    "What does fierce feel like in your body?",
+                    "Where do you draw your strength from?",
+                    "Move as if protecting something precious"
+                ]
+            },
+            {
+                id: 2,
+                title: "Tender Touch",
+                subtitle: "Self-soothing and gentle care",
+                icon: "❤️",
+                gradient: "linear-gradient(135deg, #FDA4AF 0%, #C084FC 100%)",
+                duration: "10 min",
+                intensity: "Gentle",
+                activities: [
+                    { name: "Slow Flow", time: 180, description: "Gentle stretches with softness and care. Move as if you're precious, as if every part of you deserves kindness. No rushing, no forcing." },
+                    { name: "Self-Massage", time: 120, description: "Caring touch for heart, face, arms. Your hands can offer comfort. Place them where you need tenderness. Stay as long as feels right." },
+                    { name: "Rocking Movements", time: 180, description: "Find comfort in gentle, soothing motion. Side to side, forward and back—the way you might rock a child or be rocked yourself. Let your body remember safety." },
+                    { name: "Butterfly Hug", time: 120, description: "Arms crossed, hands on shoulders, gently tapping alternating sides. This is self-soothing. This is nervous system regulation. This is you caring for you." }
+                ],
+                prompts: [
+                    "How does your body ask for tenderness?",
+                    "Where can you soften right now?",
+                    "Move as if caring for something fragile and precious"
+                ]
+            },
+            {
+                id: 3,
+                title: "Transition Dance",
+                subtitle: "Between fierce and tender",
+                icon: "💨",
+                gradient: "linear-gradient(135deg, #C084FC 0%, #93C5FD 100%)",
+                duration: "12 min",
+                intensity: "Dynamic",
+                activities: [
+                    { name: "Choreographed Sequence", time: 240, description: "Move from sharp to soft, finding the bridge between. Start fierce—strong, angular, powerful. Gradually soften into tender—round, flowing, gentle. Then back again. Notice the journey between." },
+                    { name: "Partner Mirroring", time: 180, description: "One fierce, one tender—witness each other. If alone, imagine your fierce self and tender self facing each other. What do they see? How do they acknowledge each other?" },
+                    { name: "Free Improvisation", time: 180, description: "Explore the full spectrum authentically. No rules now. Dance between fierce and tender however your body wants. Trust what emerges." },
+                    { name: "Breath-Movement", time: 120, description: "Exhale fierce (sharp, strong movements), inhale tender (soft, receiving). Let breath guide the transition. This is the rhythm of both." }
+                ],
+                prompts: [
+                    "When do you shift from fierce to tender in your life?",
+                    "What happens in your body during this transition?",
+                    "Can you hold both qualities simultaneously?"
+                ]
+            },
+            {
+                id: 4,
+                title: "Boundary Work",
+                subtitle: "Fierce protection, tender intention",
+                icon: "🛡️",
+                gradient: "linear-gradient(135deg, #5EEAD4 0%, #93C5FD 100%)",
+                duration: "10 min",
+                intensity: "Moderate",
+                activities: [
+                    { name: "Push & Pull", time: 180, description: "Practice resistance and support. Push against a wall—feel your power to say no, to create space. Then pull yourself in—feel your power to say yes, to draw close." },
+                    { name: "Circle of Safety", time: 120, description: "Define your personal space with intentional movement. Use your arms to create a boundary around you. This is yours. You decide who enters." },
+                    { name: "No/Yes Dance", time: 180, description: "Physicalize boundaries (pushing away, blocking) and openings (welcoming, receiving). Practice both with your whole body. Both are necessary." },
+                    { name: "Shield & Embrace", time: 120, description: "Protect then welcome, alternating between both. Cross arms in protection, then open to embrace. You can do both. You contain both capacities." }
+                ],
+                prompts: [
+                    "How do you protect your tender parts?",
+                    "What in your life needs fierce boundaries?",
+                    "Can you be soft while staying strong?"
+                ]
+            },
+            {
+                id: 5,
+                title: "Animal Embodiment",
+                subtitle: "Nature's duality",
+                icon: "🍃",
+                gradient: "linear-gradient(135deg, #87A878 0%, #7BA7BC 100%)",
+                duration: "10 min",
+                intensity: "Playful",
+                activities: [
+                    { name: "Fierce Animals", time: 180, description: "Embody lion, bear, wolf—powerful and protective movements. How do they move? What sounds do they make? Let yourself become the fierce protector." },
+                    { name: "Tender Animals", time: 180, description: "Become swan, deer, dove—graceful and gentle. Feel their softness, their vulnerability, their quiet beauty. This is also strength." },
+                    { name: "Transformation", time: 120, description: "Flow seamlessly between fierce and tender animal forms. Lion to dove. Bear to swan. Notice: they're all animals. All natural. All you." },
+                    { name: "Sound & Movement", time: 120, description: "Voice each animal authentically—roar and coo. Let the sounds come from your body, not your mind. Trust what emerges." }
+                ],
+                prompts: [
+                    "Which animal represents your fierce protector?",
+                    "Which animal embodies your tenderness?",
+                    "How do these creatures coexist within you?"
+                ]
+            },
+            {
+                id: 6,
+                title: "Grounding Integration",
+                subtitle: "Wholeness emerges",
+                icon: "⛰️",
+                gradient: "linear-gradient(135deg, #6B8E23 0%, #5EEAD4 100%)",
+                duration: "12 min",
+                intensity: "Integrative",
+                activities: [
+                    { name: "Tree Meditation", time: 240, description: "Roots fierce and grounding, branches tender and reaching. Stand as a tree. Feel your roots dig deep with fierce determination. Feel your branches reach up with tender hope. You are both." },
+                    { name: "Yin/Yang Flow", time: 180, description: "Continuous alternation between strong and soft, fierce and tender. Like breath—each needs the other. Find your rhythm." },
+                    { name: "Partner Balance", time: 180, description: "Supporting both strength and gentleness. With a partner or alone, find poses that require both fierce core stability and tender openness. Notice how they work together." },
+                    { name: "Personal Expression", time: 120, description: "Your unique integrated dance—tender and fierce as one. This is your closing. Move however you want to honor both qualities you've explored. This is your wholeness." }
+                ],
+                prompts: [
+                    "What does wholeness feel like in your body?",
+                    "How does fierce support tender? How does tender support fierce?",
+                    "Where do these qualities meet and merge within you?"
+                ]
+            }
+        ];
+
+        // State
+        let currentStation = null;
+        let currentActivityIndex = -1;
+        let activityTimer = null;
+        let activityTimeRemaining = 0;
+
+        // Initialize
+        function init() {
+            renderStations();
+            updateNavProgress('welcome');
+        }
+
+        // Navigation functions
+        function updateNavProgress(current) {
+            const steps = ['welcome', 'checkin', 'station', 'closing'];
+            steps.forEach((step, index) => {
+                const element = document.getElementById(`nav-${step}`);
+                element.classList.remove('active', 'completed');
+                
+                const currentIndex = steps.indexOf(current);
+                if (index < currentIndex) {
+                    element.classList.add('completed');
+                } else if (step === current) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        function returnToWelcome() {
+            stopActivityTimer();
+            currentStation = null;
+            currentActivityIndex = -1;
+            showPage('welcome');
+            updateNavProgress('welcome');
+        }
+
+        function goToCheckIn() {
+            showPage('checkin');
+            updateNavProgress('checkin');
+        }
+
+        function goToStationSelection() {
+            showPage('stationSelection');
+            updateNavProgress('station');
+        }
+
+        function goToClosing() {
+            showPage('closing');
+            updateNavProgress('closing');
+        }
+
+        // Page navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageName).classList.add('active');
+        }
+
+        // Render stations grid
+        function renderStations() {
+            const grid = document.getElementById('stationsGrid');
+            grid.innerHTML = '';
+
+            stations.forEach(station => {
+                const card = document.createElement('div');
+                card.className = 'station-card';
+                card.style.setProperty('--gradient', station.gradient);
+                card.onclick = () => startStation(station);
+
+                card.innerHTML = `
+                    <div class="station-header">
+                        <div class="station-icon" style="background: ${station.gradient};">
+                            ${station.icon}
+                        </div>
+                        <div class="station-info">
+                            <h3>${station.title}</h3>
+                            <p>${station.subtitle}</p>
+                        </div>
+                    </div>
+                    <div class="station-meta">
+                        <div class="meta-badge">${station.duration}</div>
+                        <div class="meta-badge">${station.intensity}</div>
+                        <div class="meta-badge">${station.activities.length} Activities</div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Start station experience
+        function startStation(station) {
+            currentStation = station;
+            currentActivityIndex = -1;
+            
+            // Setup header
+            const header = document.getElementById('experienceHeader');
+            header.innerHTML = `
+                <div style="font-size: 5rem; margin-bottom: 1rem;">${station.icon}</div>
+                <h2 style="background: ${station.gradient}; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    ${station.title}
+                </h2>
+                <p style="font-size: 1.2rem; color: rgba(255,255,255,0.7);">${station.subtitle}</p>
+            `;
+
+            // Setup prompts
+            const promptsSection = document.getElementById('promptsSection');
+            promptsSection.innerHTML = '<h3>Reflection Prompts for Your Journey</h3>';
+            station.prompts.forEach(prompt => {
+                const promptDiv = document.createElement('div');
+                promptDiv.className = 'prompt-item';
+                promptDiv.textContent = prompt;
+                promptsSection.appendChild(promptDiv);
+            });
+
+            // Setup progress dots
+            const progressDots = document.getElementById('progressDots');
+            progressDots.innerHTML = '';
+            station.activities.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                dot.id = `dot-${index}`;
+                progressDots.appendChild(dot);
+            });
+
+            // Setup activity flow
+            const activityFlow = document.getElementById('activityFlow');
+            activityFlow.innerHTML = '';
+            station.activities.forEach((activity, index) => {
+                const card = document.createElement('div');
+                card.className = 'activity-card';
+                card.id = `activity-${index}`;
+                card.innerHTML = `
+                    <div class="activity-number">${index + 1}</div>
+                    <h3>${activity.name}</h3>
+                    <div class="activity-time">${Math.floor(activity.time / 60)}:${(activity.time % 60).toString().padStart(2, '0')}</div>
+                    <div class="activity-description">${activity.description}</div>
+                `;
+                activityFlow.appendChild(card);
+            });
+
+            // Reset buttons
+            document.getElementById('nextBtn').textContent = 'Begin First Activity →';
+            document.getElementById('prevBtn').style.display = 'none';
+
+            showPage('experience');
+        }
+
+        // Activity navigation
+        function nextActivity() {
+            if (!currentStation) return;
+
+            stopActivityTimer();
+
+            if (currentActivityIndex >= 0) {
+                document.getElementById(`activity-${currentActivityIndex}`).classList.remove('active');
+                document.getElementById(`activity-${currentActivityIndex}`).classList.add('completed');
+                document.getElementById(`dot-${currentActivityIndex}`).classList.remove('active');
+                document.getElementById(`dot-${currentActivityIndex}`).classList.add('completed');
+            }
+
+            currentActivityIndex++;
+
+            if (currentActivityIndex >= currentStation.activities.length) {
+                goToClosing();
+                return;
+            }
+
+            const currentCard = document.getElementById(`activity-${currentActivityIndex}`);
+            currentCard.classList.add('active');
+            currentCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            document.getElementById(`dot-${currentActivityIndex}`).classList.add('active');
+
+            const activity = currentStation.activities[currentActivityIndex];
+            activityTimeRemaining = activity.time;
+            startActivityTimer();
+
+            document.getElementById('prevBtn').style.display = currentActivityIndex > 0 ? 'inline-block' : 'none';
+            document.getElementById('nextBtn').textContent = 
+                currentActivityIndex === currentStation.activities.length - 1 ? 'Complete & Integrate ✨' : 'Next Activity →';
+
+            document.getElementById('breathingCircle').classList.add('active');
+        }
+
+        function previousActivity() {
+            if (currentActivityIndex <= 0) return;
+
+            stopActivityTimer();
+
+            document.getElementById(`activity-${currentActivityIndex}`).classList.remove('active');
+            document.getElementById(`activity-${currentActivityIndex}`).classList.remove('completed');
+            document.getElementById(`dot-${currentActivityIndex}`).classList.remove('active');
+            document.getElementById(`dot-${currentActivityIndex}`).classList.remove('completed');
+
+            currentActivityIndex--;
+
+            const currentCard = document.getElementById(`activity-${currentActivityIndex}`);
+            currentCard.classList.remove('completed');
+            currentCard.classList.add('active');
+            currentCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            document.getElementById(`dot-${currentActivityIndex}`).classList.remove('completed');
+            document.getElementById(`dot-${currentActivityIndex}`).classList.add('active');
+
+            const activity = currentStation.activities[currentActivityIndex];
+            activityTimeRemaining = activity.time;
+            startActivityTimer();
+
+            document.getElementById('prevBtn').style.display = currentActivityIndex > 0 ? 'inline-block' : 'none';
+            document.getElementById('nextBtn').textContent = 'Next Activity →';
+        }
+
+        // Timer functions
+        function startActivityTimer() {
+            activityTimer = setInterval(() => {
+                activityTimeRemaining--;
+                updateActivityTimerDisplay();
+                
+                if (activityTimeRemaining <= 0) {
+                    stopActivityTimer();
+                    setTimeout(() => {
+                        if (currentActivityIndex < currentStation.activities.length - 1) {
+                            nextActivity();
+                        }
+                    }, 1000);
+                }
+            }, 1000);
+        }
+
+        function stopActivityTimer() {
+            if (activityTimer) {
+                clearInterval(activityTimer);
+                activityTimer = null;
+            }
+            document.getElementById('breathingCircle').classList.remove('active');
+        }
+
+        function updateActivityTimerDisplay() {
+            const minutes = Math.floor(activityTimeRemaining / 60);
+            const seconds = activityTimeRemaining % 60;
+            document.getElementById('activityTimer').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Session completion
+        function completeSession() {
+            showPage('completion');
+        }
+
+        function startNewSession() {
+            stopActivityTimer();
+            currentStation = null;
+            currentActivityIndex = -1;
+            
+            // Clear all textareas
+            document.querySelectorAll('textarea').forEach(ta => ta.value = '');
+            
+            showPage('welcome');
+            updateNavProgress('welcome');
+        }
+
+        // Initialize app
+        init();
+    </script>
+</body>
+</html>
